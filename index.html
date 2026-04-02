@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Приглашение на свадьбу</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', sans-serif;
+    background: #f0f0f0;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  /* заставка */
+  #intro {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #fff;
+    cursor: pointer;
+    z-index: 9999;
+    transition: opacity 0.5s;
+  }
+
+  #intro.hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  #intro h1 {
+    font-family: 'Georgia', serif;
+    font-size: 2em;
+    text-align: center;
+    padding: 20px;
+  }
+
+  /* контейнер конверта на весь экран */
+  #envelopeContainer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    background: rgba(255,255,255,0.8);
+    z-index: 9998;
+    transition: opacity 0.5s, transform 1s ease;
+  }
+
+  #envelopeContainer.open {
+    /* пустой, при открытии */
+  }
+
+  /* сам конверт, занимает весь экран */
+  .envelope {
+    width: 80%;
+    height: 80%;
+    background: #fff;
+    border: 4px solid #999;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    position: relative;
+    transition: transform 1s ease, border-radius 1s ease;
+  }
+
+  /* крышка конверта - анимация открытия */
+  .envelope:after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #eee;
+    transform: rotateX(45deg);
+    transform-origin: bottom;
+    transition: transform 0.5s ease;
+  }
+
+  /* при открытии крышка исчезает или выравнивается */
+  #envelopeContainer.open .envelope:after {
+    transform: rotateX(0deg);
+  }
+
+  /* страница с информацией */
+  #main {
+    display: none;
+    padding: 30px;
+    max-width: 900px;
+    margin: 0 auto;
+    background: #fafafa;
+  }
+
+  #main.active {
+    display: block;
+  }
+</style>
+</head>
+<body>
+
+<!-- заставка -->
+<div id="intro" onclick="showEnvelope()">
+  <h1>ПРИГЛАШЕНИЕ<br />НА СВАДЬБУ</h1>
+</div>
+
+<!-- конверт на весь экран -->
+<div id="envelopeContainer" onclick="goToMain()">
+  <div class="envelope"></div>
+</div>
+
+<!-- основная страница с информацией -->
+<div id="main">
+  <h1>Анатолий и Александра</h1>
+  <p>10 августа 2026 года</p>
+  <p>Город Омск</p>
+  <p style="margin-top: 20px;">Здесь разместите всю подробную информацию о свадьбе...</p>
+</div>
+
+<script>
+  function showEnvelope() {
+    document.getElementById('intro').classList.add('hidden');
+    document.getElementById('envelopeContainer').classList.add('open');
+    // можно добавить эффект анимации
+  }
+
+  function goToMain() {
+    const container = document.getElementById('envelopeContainer');
+    container.classList.remove('open'); // закрываем конверт (можно сделать эффект)
+    document.getElementById('intro').style.display = 'none';
+    document.getElementById('main').classList.add('active');
+  }
+</script>
+
+</body>
+</html>
